@@ -38,7 +38,7 @@ if not exist "%OUTPUT_DIR%" mkdir "%OUTPUT_DIR%"
 
 echo.
 echo == Publishing app ==
-dotnet publish "%APP_PROJECT%" -c %CONFIGURATION% -r %TARGET_OS%-%RUNTIME_PLATFORM% --self-contained %SELF_CONTAINED%
+dotnet publish "%APP_PROJECT%" -c %CONFIGURATION% -r %TARGET_OS%-%RUNTIME_PLATFORM% --self-contained %SELF_CONTAINED% -p:Platform=%PLATFORM%
 if errorlevel 1 exit /b 1
 
 if not exist "%PUBLISH_DIR%" (

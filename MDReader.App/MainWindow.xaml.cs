@@ -68,7 +68,16 @@ public partial class MainWindow : Window
 
     private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        await InitializeWebViewAsync();
+        try
+        {
+            await InitializeWebViewAsync();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"Unable to initialize the WebView2 browser:\n{ex.Message}", "MDReader", MessageBoxButton.OK, MessageBoxImage.Error);
+            Application.Current.Shutdown();
+            return;
+        }
         LoadRecentFiles();
         RefreshRecentFilesMenu();
         ApplyZoom();
@@ -90,7 +99,12 @@ public partial class MainWindow : Window
 
     private async Task InitializeWebViewAsync()
     {
-        await MarkdownView.EnsureCoreWebView2Async();
+        var userDataFolder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "MDReader",
+            "WebView2");
+        var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: userDataFolder);
+        await MarkdownView.EnsureCoreWebView2Async(environment);
         var assetsPath = Path.Combine(AppContext.BaseDirectory, "Assets");
         MarkdownView.CoreWebView2.SetVirtualHostNameToFolderMapping(
             "app",

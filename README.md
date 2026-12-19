@@ -34,10 +34,10 @@ issues or have suggestions for improvements, please feel free to open an issue o
 - .NET 10 (Windows target)
 - Markdig (`0.44.0`) for Markdown parsing/rendering
 - Microsoft.Web.WebView2 (`1.0.3719.77`) for embedded browser rendering
+- Microsoft Edge WebView2 Runtime (required to run the application)
 - Turndown (bundled at `MDReader.App/Assets/turndown.js`) for HTML-to-Markdown conversion in edit mode
 
 ### Packaging/build
-- Microsoft.Windows.SDK.BuildTools.MSIX (`1.7.251221100`) in the app project
 - Microsoft.Windows.SDK.BuildTools (`10.0.26100.1742`) in the WAP packaging project
 - WiX Toolset (required only for MSI build via `build-msi.ps1`)
 

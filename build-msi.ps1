@@ -79,7 +79,7 @@ function Get-RepositoryVersion() {
 $ProductVersion = Get-RepositoryVersion
 
 # Build app and test projects
-Invoke-DotNetCommand 'Publishing app project' @('publish', $AppProject, '-c', $Configuration, '-r', "win-$RuntimePlatform", '--self-contained', $SelfContained.ToString().ToLowerInvariant())
+Invoke-DotNetCommand 'Publishing app project' @('publish', $AppProject, '-c', $Configuration, '-r', "win-$RuntimePlatform", '--self-contained', $SelfContained.ToString().ToLowerInvariant(), "-p:Platform=$Platform")
 Invoke-DotNetCommand 'Building test project' @('build', $TestProject, '-c', $Configuration)
 
 if (-not $SkipTests) {
