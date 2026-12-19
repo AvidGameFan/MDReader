@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<body class="mathjax-ignore" data-theme="dark">
+<h1 id="result">Running visual rendering tests...</h1>
+<div id="view">
+    <p>Inline <span class="math">\(x_1 + \frac{a}{b}\)</span>.</p>
+    <div class="math">
+\[
+\int_0^1 x^2 dx
+\]</div>
+    <pre class="mermaid">flowchart LR
+A --&gt; B
+</pre>
+    <pre class="mermaid">not-a-diagram</pre>
+    <pre><code>literal \(x_1\) and [x]</code></pre>
+</div>
+<template id="editor-template">
+    <p>Inline <span class="math">\(x_1 + \frac{a}{b}\)</span>.</p>
+    <div class="math">
+\[
+\int_0^1 x^2 dx
+\]</div>
+    <pre class="mermaid">flowchart LR
+A --&gt; B
+</pre>
+</template>
+<div id="editor" contenteditable="true"></div>
+<script src="..\MDReader.App\Assets\turndown.js"></script>
+<script src="..\MDReader.App\Assets\editor-source.js"></script>
+<script>
+window.MathJax = {
+    options: { ignoreHtmlClass: 'mathjax-ignore', processHtmlClass: 'math' },
+    svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="..\MDReader.App\Assets\vendor\mathjax-tex-svg-full.js"></script>
+<script defer src="..\MDReader.App\Assets\vendor\mermaid.min.js"></script>
+<script defer src="..\MDReader.App\Assets\markdown-visuals.js"></script>
+<script>
+window.addEventListener('load', async function () {
+    var result = document.getElementById('result');
+    function check(condition, message) {
+        if (!condition) throw new Error(message);
+    }
+
+    try {
+        await MathJax.startup.promise;
+        var view = document.getElementById('view');
+        for (var i = 0; i < 100 && !view.querySelector('[role=alert]'); i++) {
+            await new Promise(function (resolve) { setTimeout(resolve, 100); });
+        }
+        check(view.querySelectorAll('.math mjx-container svg').length === 2, 'Formulas did not render.');
+        check(view.querySelectorAll('.mermaid-diagram svg').length === 1, 'Diagram did not render.');
+        check(view.querySelector('pre.mermaid').textContent === 'not-a-diagram', 'Invalid diagram source was lost.');
+        check(view.querySelector('[role=alert]'), 'Invalid diagram did not report an error.');
+        check(view.querySelector('pre code').textContent === 'literal \\(x_1\\) and [x]', 'Ordinary code was changed.');
+
+        var editor = document.getElementById('editor');
+        editor.appendChild(document.getElementById('editor-template').content.cloneNode(true));
+        window.mdreaderPrepareEditorSource(editor);
+        editor.querySelector('code.math').textContent = '$x  +  y$';
+        editor.querySelector('pre.math').textContent = '$$\n\\int_0^1 x^2 dx\n$$';
+        editor.querySelector('code.language-mermaid').textContent = 'flowchart LR\n A --> B\n B --> C\n';
+        var service = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced', preformattedCode: true, hr: '---' });
+        service.addRule('math', window.mdreaderMathRule);
+        var markdown = service.turndown(editor);
+        check(markdown.includes('$x  +  y$'), 'Inline formula source was changed.');
+        check(markdown.includes('$$\n\\int_0^1 x^2 dx\n$$'), 'Display formula source was changed.');
+        check(markdown.includes('```mermaid\nflowchart LR\n A --> B\n B --> C\n```'), 'Mermaid source was changed.');
+        result.textContent = 'Visual rendering tests passed.';
+    } catch (error) {
+        result.textContent = 'Visual rendering tests failed: ' + error.message;
+        throw error;
+    }
+});
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@ The main uses are to:
 ## Features
 - Open and view Markdown files
 - Edit Markdown with a live preview (WYSIWYG)
+- Render Mermaid diagrams and mathematical formulas in reading mode
 - Toggle dark mode and table of contents
 - Optional hard line breaks
 - Print the current document (`File → Print` or `Ctrl+P`)
@@ -28,6 +29,35 @@ use this application for viewing.  Editing may work best with files created with
 This application is built using .NET 10 and Windows Presentation Foundation (WPF). It is designed to run on Windows 10 and later versions. If you encounter any 
 issues or have suggestions for improvements, please feel free to open an issue on the GitHub repository.
 
+## Mermaid and formulas
+
+Put Mermaid diagrams between triple-backtick fences, with `mermaid` immediately after the opening fence:
+
+````markdown
+```mermaid
+flowchart LR
+    A[Start] --> B[Finish]
+```
+````
+
+For inline formulas, surround the expression with single dollar signs, without spaces just inside them:
+
+```markdown
+The equation is $E = mc^2$.
+```
+
+For a display formula, put `$$` on separate lines before and after the expression:
+
+```markdown
+$$
+\frac{a}{b} = c
+$$
+```
+
+Diagrams and formulas render in reading mode and remain editable as source in edit mode. Invalid Mermaid diagrams remain visible as source with an error message.
+
+To test rendering and source round-tripping, open `MDReader.Tests\VisualRenderingTests.html` in a browser.
+
 ## Dependencies
 
 ### App/runtime
@@ -36,6 +66,7 @@ issues or have suggestions for improvements, please feel free to open an issue o
 - Microsoft.Web.WebView2 (`1.0.3719.77`) for embedded browser rendering
 - Microsoft Edge WebView2 Runtime (required to run the application)
 - Turndown (bundled at `MDReader.App/Assets/turndown.js`) for HTML-to-Markdown conversion in edit mode
+- Mermaid (`11.12.2`) and MathJax (`3.2.2`), bundled for offline diagram and formula rendering
 
 ### Packaging/build
 - Microsoft.Windows.SDK.BuildTools (`10.0.26100.1742`) in the WAP packaging project

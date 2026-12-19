@@ -218,7 +218,7 @@ public partial class MainWindow : Window
         }
 
         var tag = parent.tagName;
-        if (tag === 'CODE' || tag === 'PRE' || tag === 'SCRIPT' || tag === 'STYLE') {
+        if (tag === 'CODE' || tag === 'PRE' || tag === 'SCRIPT' || tag === 'STYLE' || parent.closest('.math')) {
             continue;
         }
 
@@ -286,11 +286,20 @@ public partial class MainWindow : Window
     {themeStyles}
   </style>
 </head>
-<body>
+<body class=""mathjax-ignore"" data-theme=""{(_isDarkTheme ? "dark" : "light")}"">
 {tocHtml}
 {htmlBody}
 {tocScript}
 {taskScript}
+<script>
+window.MathJax = {{
+    options: {{ ignoreHtmlClass: 'mathjax-ignore', processHtmlClass: 'math' }},
+    svg: {{ fontCache: 'global' }}
+}};
+</script>
+<script defer src=""https://app/vendor/mathjax-tex-svg-full.js""></script>
+<script defer src=""https://app/vendor/mermaid.min.js""></script>
+<script defer src=""https://app/markdown-visuals.js""></script>
 </body>
 </html>";
 
@@ -314,6 +323,7 @@ public partial class MainWindow : Window
                 var script = @"<script>
 (function() {
     var editor = document.getElementById('editor');
+    window.mdreaderPrepareEditorSource(editor);
 
     var upgradeTaskTokens = function(root) {
         if (!root) {
@@ -334,7 +344,7 @@ public partial class MainWindow : Window
             }
 
             var tag = parent.tagName;
-            if (tag === 'CODE' || tag === 'PRE' || tag === 'SCRIPT' || tag === 'STYLE') {
+            if (tag === 'CODE' || tag === 'PRE' || tag === 'SCRIPT' || tag === 'STYLE' || parent.closest('.math')) {
                 continue;
             }
 
@@ -421,7 +431,8 @@ public partial class MainWindow : Window
             return '__TURNDOWN_MISSING__';
         }
 
-        var turndownService = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced', hr: '---' });
+        var turndownService = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced', preformattedCode: true, hr: '---' });
+        turndownService.addRule('math', window.mdreaderMathRule);
         turndownService.addRule('checkbox', {
             filter: function(node) {
                 return node.nodeName === 'INPUT' && node.type === 'checkbox';
@@ -519,6 +530,7 @@ public partial class MainWindow : Window
     </div>
     <div id=""editor"" contenteditable=""true"">{htmlBody}</div>
     <script src=""https://app/turndown.js""></script>
+    <script src=""https://app/editor-source.js""></script>
     {script}
 </body>
 </html>";
