@@ -1,9 +1,10 @@
 ﻿# MDReader
-Markdown reader and editor.
 
-The main uses are to:
-- Easily browse through multiple Markdown files in a formatted state
-- Create new Markdown files with a simple WYSIWYG editor
+Markdown reader and editor for Windows.
+
+Browse multiple Markdown files in a formatted state, and create new ones with a simple WYSIWYG editor.
+
+![MDReader reading mode](MDReader_screen.png)
 
 ## Features
 - Open and view Markdown files
@@ -20,11 +21,15 @@ Unzip the downloaded file and run `MDReader.app.exe` to start the application.
 [Zip for Windows x64](https://github.com/AvidGameFan/MDReader/blob/main/ZipOutput/MDReader-Release-win-x64.zip)
 [Zip for Windows ARM](https://github.com/AvidGameFan/MDReader/blob/main/ZipOutput/MDReader-Release-win-ARM64.zip)
 
-## Notes
+**Requirement:** Microsoft Edge WebView2 Runtime. Most Windows 10 and 11 installs include it; if it's missing, MDReader will prompt you to install it.
 
-In the conversion between Markdown and HTML (used for the editor screen), it will reformat your Markdown content. This may result in changes to the formatting 
-of your original Markdown file. If you want to preserve the original formatting, consider using a dedicated Markdown editor that supports this feature, and only 
-use this application for viewing.  Editing may work best with files created with this tool.
+## Editing and formatting
+
+Reading is lossless — MDReader renders your Markdown as-is. Reformatting only happens when you edit and save, because the editor round-trips through HTML. If you need to preserve exact formatting, edit with another application and use MDReader for viewing only.
+
+Editing may work best with files created with this tool.
+
+## Notes
 
 This application is built using .NET 10 and Windows Presentation Foundation (WPF). It is designed to run on Windows 10 and later versions. If you encounter any 
 issues or have suggestions for improvements, please feel free to open an issue on the GitHub repository.
@@ -98,13 +103,13 @@ Linux currently returns a clear error because this app targets WPF (`net10.0-win
 Results will be found in ZipOutput.
 
 ### MSIX Package (alternative)
+
 Run `.\build.ps1` to build the MSIX package. This requires Visual Studio MSBuild and the Windows packaging tools.
 The project builds an unsigned package; installing it requires signing it with a trusted certificate.
 
 ### MSI Installer (alternative)
-Run `.\build-msi.ps1` to build an MSI installer using WiX Toolset v3.14.
 
-Requires WiX Toolset installed from https://wixtoolset.org/releases/. The installer configuration is incomplete and is not recommended for distribution.
+Run `.\build-msi.ps1` to build an MSI installer using WiX Toolset v3.14. Requires WiX Toolset installed from https://wixtoolset.org/releases/.
 
 ## Versioning
 
@@ -119,3 +124,11 @@ The repository version is stored in [Version.props](Version.props) as `MDReaderV
 	- `./bump-version.ps1 -Version 1.2.0.0`
 
 This version is used by the app assembly metadata, MSIX package version, and MSI package version.
+
+## Contributing
+
+Found a bug or have a suggestion? [Open an issue](https://github.com/AvidGameFan/MDReader/issues).
+
+## License
+
+MIT
