@@ -49,16 +49,12 @@ issues or have suggestions for improvements, please feel free to open an issue o
 
 ## Building
 
-### MSIX Package (default)
-Run `.\build.ps1` to build the MSIX package.
+### Zip Archive (primary)
+#### EZ Build
+Run `.\build-all.bat` (or double-click it) to build self-contained Windows x64 and ARM64 release zips. It stops if either build fails and replaces the corresponding archives in `ZipOutput`.
 
-### MSI Installer (alternative)
-Run `.\build-msi.ps1` to build an MSI installer using WiX Toolset.
-
-Requires WiX Toolset installed from https://wixtoolset.org/releases/
-
-### Zip Archive (alternative)
-Run `.\build-zip.bat` to build a zip archive of the application.
+#### Individual builds
+Run `.\build-zip.bat` to build a self-contained Windows x64 release zip. A code-signing certificate is not needed to build the zip.
 
 For an ARM64 release zip from repo root:
 `build-zip.bat Release ARM64 true`
@@ -69,6 +65,15 @@ Optional fourth argument selects target OS (`win` or `linux`):
 Linux currently returns a clear error because this app targets WPF (`net10.0-windows`) and WebView2, which are Windows-only.
 
 Results will be found in ZipOutput.
+
+### MSIX Package (alternative)
+Run `.\build.ps1` to build the MSIX package. This requires Visual Studio MSBuild and the Windows packaging tools.
+The project builds an unsigned package; installing it requires signing it with a trusted certificate.
+
+### MSI Installer (alternative)
+Run `.\build-msi.ps1` to build an MSI installer using WiX Toolset v3.14.
+
+Requires WiX Toolset installed from https://wixtoolset.org/releases/. The installer configuration is incomplete and is not recommended for distribution.
 
 ## Versioning
 
